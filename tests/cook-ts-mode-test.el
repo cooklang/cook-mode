@@ -138,5 +138,20 @@
   (should-not (cook-ts-mode--image-path-p ""))
   (should-not (cook-ts-mode--image-path-p "just text")))
 
+;;; Autoload tests =============================================================
+
+(ert-deftest cook-ts-mode-test-autoloads-load-in-fresh-emacs ()
+  "The autoloads load before treesit, as package.el does at startup."
+  (let* ((dir (make-temp-file "cook-mode-autoloads" t))
+         (file (expand-file-name "cook-mode-autoloads.el" dir)))
+    (unwind-protect
+        (progn
+          (loaddefs-generate
+           (file-name-directory (locate-library "cook-ts-mode")) file)
+          (should (zerop (call-process
+                          (expand-file-name invocation-name invocation-directory)
+                          nil nil nil "-Q" "-batch" "-l" file))))
+      (delete-directory dir t))))
+
 (provide 'cook-ts-mode-test)
 ;;; cook-ts-mode-test.el ends here
