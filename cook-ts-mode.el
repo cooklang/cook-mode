@@ -322,7 +322,8 @@ Uses tree-sitter parsing, so ingredients inside comments are ignored."
   (cook-ts-mode--setup))
 
 ;;;###autoload
-(when (treesit-ready-p 'cooklang)
+(when (and (require 'treesit nil t)
+           (treesit-ready-p 'cooklang t))
   ;; Upgrade cook-mode → cook-ts-mode automatically when both are loaded.
   (add-to-list 'major-mode-remap-alist '(cook-mode . cook-ts-mode))
   ;; Also register directly for standalone use (without cook-mode).
